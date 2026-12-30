@@ -52,7 +52,7 @@
 <div class="grp">
 <h3 class="sub">Open source, with code and tests on GitHub</h3>
 <article class="feat fin" data-k="genai"><div class="say"><h3>FINQA answers from annual reports, or admits it can’t</h3><p>Ask HDFC Bank’s last two annual reports a question. The answer is quoted word for word, with its source.</p>
-<p>The full version, which adds a dense index, finds the right passage in its top five for 96% of 24 test questions. Plain keyword search manages 54%. Reading the year in the question made most of the difference, because the two reports share so much wording.</p>
+<p>The full version, which adds a dense index, finds the right passage in its top five for 96% of 24 test questions. Plain keyword search manages 54%. Dense search does most of that, and reading the year in the question helps put the right passage first.</p>
 <p class="t">Python, BM25, dense retrieval, rank fusion</p><p><a class="go" href="https://github.com/mohithhp001/FINQA_rag_ft">FINQA on GitHub</a></p></div>
 <div class="try"><form id="ask" hidden><label for="q">Your question</label><div><input id="q" autocomplete="off" maxlength="200" value="What was the gross NPA ratio in FY2024-25?"><button class="btn main">Ask</button></div></form>
 <div id="a" role="status"><p class="quote">“31, 2025, your Bank’s ratio of Gross Non- Performing Assets (GNPAs) to Gross Advances was <mark>1.33 per cent</mark>. Net Non- Performing Assets (Gross Non-Performing Assets”</p><p class="src">HDFC Bank annual report, FY2024-25.</p></div>
