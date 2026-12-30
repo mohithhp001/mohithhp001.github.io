@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohith HP, AI/ML engineer in Bengaluru</title>
+<meta name="description" content="Mohith HP is an AI/ML engineer in Bengaluru working on generative AI, agentic software development, RAG and computer vision. See projects, work history and a live inspection demo.">
+<link rel="canonical" href="https://mohithhp001.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mohith HP, AI/ML engineer">
+<meta property="og:description" content="Generative AI, agentic systems and computer vision, from first prototype to deployment.">
+<meta property="og:url" content="https://mohithhp001.github.io/">
+<meta property="og:image" content="https://mohithhp001.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc825">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohith HP","alternateName":"Mohith Hassan Palaksha","jobTitle":"AI/ML Engineer","url":"https://mohithhp001.github.io/","image":"https://mohithhp001.github.io/assets/mohith.jpg","worksFor":{"@type":"Organization","name":"BMW TechWorks India"},"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://github.com/mohithhp001","https://www.linkedin.com/in/mohith-hassan-palaksha-67177516b"]}</script>
+<script type="module" src="assets/inspect.js"></script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header id="top">
+<nav aria-label="Main"><a href="#top">Mohith HP</a><a href="#projects">Projects</a><a href="#code">Code</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="resume.html">Resume</a><a href="#contact">Contact</a></nav>
+<div class="intro"><div class="in">
+<div class="say">
+<h1>I build AI that reads, searches and sees</h1>
+<p>I’m Mohith, an AI/ML engineer in Bengaluru with more than four years’ experience in generative AI, agentic systems and computer vision. I work with teams from finding the right problem through to deployment.</p>
+<div class="acts"><a class="btn main" href="mailto:mohithhp.personal@gmail.com">Email me</a><a class="btn" href="resume.html">Resume</a><a class="btn" href="https://www.linkedin.com/in/mohith-hassan-palaksha-67177516b">LinkedIn</a><a class="btn" href="https://github.com/mohithhp001">GitHub</a></div>
+</div>
+<figure class="face"><figcaption>Mohith HP</figcaption><img src="assets/mohith.jpg" width="800" height="1000" alt="Mohith HP in a navy suit and tie"></figure>
+</div></div>
+</header>
+<main>
+<section id="demo" aria-labelledby="demo-h">
+<canvas id="belt" role="img" aria-label="A camera above a conveyor belt checks metal gears one at a time and draws a box around any defect it finds"></canvas>
+<div class="panel"><div class="in">
+<div><h2 id="demo-h">Draw a scratch on a gear</h2>
+<p>The camera will try to find it. This is a working inspection line running in your browser: each gear is photographed with sensor noise, compared with a clean reference, and rejected if enough pixels differ. The factory systems I’ve built use trained neural networks, but the trade-off is the same one. Turn sensitivity up too far and good parts get rejected.</p></div>
+<div><p class="verdict" id="verdict">Turn on JavaScript to run the inspection line.</p>
+<div class="acts"><button class="btn" id="mark" type="button">Scratch this gear</button><button class="btn" id="next" type="button">Next gear</button><button class="btn" id="play" type="button">Pause the belt</button></div>
+<label class="sens">Detection threshold<input id="sens" type="range" min="7" max="70" value="24"><span><i style="font-style:normal">Flags everything</i><i style="font-style:normal">Misses small marks</i></span></label></div>
+</div></div>
+</section>
+
+<section class="band" id="projects"><div class="in">
+<h2>Projects</h2>
+<p class="lead">Work delivered at BMW TechWorks India and DIMAAG-AI. The code belongs to those companies, so these are descriptions.</p>
+<div class="pick" role="group" aria-label="Filter projects by area" hidden><button type="button" value="" aria-pressed="true">All</button><button type="button" value="genai" aria-pressed="false">Generative AI</button><button type="button" value="agents" aria-pressed="false">AI agents</button><button type="button" value="vision" aria-pressed="false">Computer vision</button><button type="button" value="edge" aria-pressed="false">Edge devices</button><button type="button" value="auto" aria-pressed="false">Automotive</button></div>
+<p class="count" role="status"></p>
+<div class="big">
+<article class="c" data-k="genai vision edge auto"><h3>A language model that watches live video</h3>
+<p>I developed a streaming pipeline, inspired by MiniCPM, that lets a vision-language model keep watching a video feed and answer questions about it. It feeds frames in continuously and reuses the model’s cached state, so compatible models work without retraining. I then measured InternVL3.5 models on a small edge computer.</p>
+<dl><div><dt>196 to 202 ms</dt><dd>average time to the first token of an answer, in an initial five-question test on NVIDIA Jetson AGX Orin</dd></div><div><dt>257 frames</dt><dd>in the longest streaming scenario evaluated</dd></div></dl>
+<p class="t">BMW TechWorks India. Vision-language models, continuous prefill, KV-cache reuse and cloning, InternVL3.5 4B and 8B</p></article>
+<article class="a" data-k="genai"><h3>A chatbot that answers from company documents</h3><p>Staff ask a question in plain words and get an answer drawn from internal documents, product manuals and database records. I designed and deployed it, combining keyword and meaning-based search, conversation memory and a language model.</p><p class="t">DIMAAG-AI. RAG, dense and sparse retrieval, FAISS, guardrails, prompt evaluation, CI/CD</p></article>
+<article class="b" data-k="vision edge"><h3>A camera that spots defects on the line</h3><p>I led an eight-member team building a real-time defect-detection system that can run on a small computer beside the machine. I mentored junior engineers, ran sprints and supported automated retraining.</p><p class="t">DIMAAG-AI. PyTorch, OpenCV, edge deployment, Docker</p></article>
+</div>
+<div class="rows">
+<article data-k="agents auto"><h3>AI agents for software teams</h3><p>Agent workflows for writing code, integrating several repositories, building knowledge bases and evaluating results on car control-unit software. I also coach the teams who adopt them.</p><p class="t">BMW TechWorks India. Agentic SDLC, coding evaluations</p></article>
+<article data-k="agents"><h3>AI skills assessment platform</h3><p>Assesses how individuals and teams work with AI, and supports training for employees and managers across company hubs.</p><p class="t">BMW TechWorks India. AI-native engineering, team enablement</p></article>
+<article data-k="auto vision"><h3>Driver-assistance simulation</h3><p>Contributed to automated side-lane parking, and tested driver-assistance and infotainment software in a virtual city before it reaches a car.</p><p class="t">BMW TechWorks India. CARLA, ADAS, ECU software</p></article>
+<article data-k="genai"><h3>Quality-report assistant</h3><p>Answers questions about factory quality reports, served as an API in the cloud.</p><p class="t">DIMAAG-AI. LangChain, Ollama, ChromaDB, FastAPI, Docker, AWS EC2</p></article>
+<article data-k="genai vision"><h3>Defect explanations</h3><p>Pairs image analysis with a language model, so the system says what is wrong with a part as well as flagging it.</p><p class="t">DIMAAG-AI. OpenCV, PyTorch, LLMs</p></article>
+<article data-k="vision"><h3>Workplace safety monitoring</h3><p>Watches several live video streams at once for missing protective equipment.</p><p class="t">DIMAAG-AI. OpenCV, real-time video analytics</p></article>
+<article data-k="vision"><h3>Semiconductor anomaly detection</h3><p>Finds unusual patterns in semiconductor data by converting 3D inputs to 2D and applying deep neural networks.</p><p class="t">DIMAAG-AI. PyTorch, TensorFlow, FastAPI, AWS S3</p></article>
+</div>
+</div></section>
+
+<section class="band" id="code"><div class="in">
+<h2>Code you can read</h2>
+<p class="lead">Personal projects, open on GitHub with tests and instructions.</p>
+<div class="rows">
+<article><h3>Agent harness</h3><p>Runs an AI agent under rules it can’t talk its way around: what it may touch, how much it may spend, and a separate check before its work counts as done.</p><p class="t">Python, no dependencies<br><a href="https://github.com/mohithhp001/agent-harness">Agent harness on GitHub</a></p></article>
+<article><h3>FINQA</h3><p>Answers questions about a bank’s annual reports by quoting them, and says so when the answer isn’t there. Hybrid search put the right passage in the top five for 96% of 24 test questions, up from 54% with keyword search alone.</p><p class="t">Python, BM25, dense retrieval, rank fusion<br><a href="https://github.com/mohithhp001/FINQA_rag_ft">FINQA on GitHub</a></p></article>
+<article><h3>EduLense</h3><p>Upload a PDF or a lecture video and get topics, quizzes, flashcards and answers that show the passage they came from.</p><p class="t">TypeScript, Next.js, Express, SQLite, RAG<br><a href="https://github.com/mohithhp001/EduLense">EduLense on GitHub</a></p></article>
+<article><h3>Social media influence graph</h3><p>Maps who influences whom in a social network, ranks the most influential people and traces how far their influence reaches.</p><p class="t">Python, Flask, NetworkX, D3.js, RDF<br><a href="https://github.com/mohithhp001/Social-Media-Influence-Graph">Influence graph on GitHub</a></p></article>
+<article><h3>The inspection line on this page</h3><p>Noise filtering, image differencing and connected-region detection in plain JavaScript, with no libraries.</p><p class="t">JavaScript, Canvas<br><a href="https://github.com/mohithhp001/mohithhp001.github.io">Site source on GitHub</a></p></article>
+</div>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+<h2>Work</h2>
+<div class="job"><div><h3>BMW TechWorks India</h3><p>Associate Senior Software Engineer, Sep 2025 to now</p></div><ul><li>Design agent-based development workflows for car control-unit software projects</li><li>Work inside feature teams to find problems worth solving with AI, shape the approach and support deployment</li><li>Built the platform that assesses AI-native working practices across company hubs</li><li>Developed and benchmarked streaming vision-language models on edge hardware</li></ul><div class="bar"><i style="margin-left:70%;width:30%"></i></div></div>
+<div class="job"><div><h3>DIMAAG-AI</h3><p>Associate Senior Software Engineer, AI/ML, Jan to Sep 2025</p></div><ul><li>Designed and deployed the enterprise knowledge chatbot</li><li>Led eight people on real-time defect detection, mentoring junior engineers and coordinating sprints</li><li>Shipped FastAPI services with Docker on AWS</li></ul><div class="bar"><i style="margin-left:55%;width:15%"></i></div></div>
+<div class="job"><div><h3>DIMAAG-AI</h3><p>Software Engineer, AI/ML, Jul 2022 to Jan 2025</p></div><ul><li>Developed multi-stream video analytics for workplace safety</li><li>Built anomaly detection for semiconductor data</li><li>Helped plan features and architecture with the product and safety teams</li></ul><div class="bar"><i style="width:55%"></i></div></div>
+<div class="ax"><span>July 2022</span><span>Now</span></div>
+</div></section>
+
+<section class="band" id="skills"><div class="in">
+<h2>Skills</h2>
+<dl class="skills">
+<div><dt>Generative AI and retrieval</dt><dd>LLMs, vision-language models, RAG, hybrid search, AI agents, fine-tuning, prompt engineering, conversational AI, private LLM hosting</dd></div>
+<div><dt>AI-native engineering</dt><dd>Agentic SDLC, coding workflows and evaluations, multi-repository integration, knowledge bases, team enablement</dd></div>
+<div><dt>Computer vision and edge AI</dt><dd>OpenCV, TorchVision, Albumentations, classification, object detection, segmentation, anomaly detection, real-time video, KV-cache optimization, NVIDIA Jetson AGX Orin</dd></div>
+<div><dt>AI frameworks</dt><dd>PyTorch, TensorFlow, LangChain, AutoGen, Hugging Face Transformers, Ollama, InternVL, FAISS, ChromaDB</dd></div>
+<div><dt>Automotive and simulation</dt><dd>ECU software, ADAS, automated parking, infotainment integration, CARLA</dd></div>
+<div><dt>Software and cloud</dt><dd>Python, FastAPI, REST APIs, Docker, AWS EC2, S3 and ECR, CI/CD, microservices, system design, Agile and Scrum</dd></div>
+<div><dt>Data science</dt><dd>NumPy, Pandas, scikit-learn, Redis, Matplotlib, Seaborn, NLP, reinforcement learning, statistical modeling, time series</dd></div>
+<div><dt>Languages</dt><dd>Kannada (native), Hindi (fluent), English (proficient)</dd></div>
+</dl>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in two">
+<div><h2>Education</h2><dl class="edu">
+<div><dt>M.Tech, AI and Machine Learning</dt><dd>BITS Pilani, 2026. Generative AI specialization</dd></div>
+<div><dt>PG Diploma, Data Science and Engineering</dt><dd>Great Lakes Institute of Management, 2022</dd></div>
+<div><dt>B.E., Mechanical Engineering</dt><dd>Malnad College of Engineering, 2021. Vice President, Science Association</dd></div>
+</dl></div>
+<div><h2>Certifications</h2><dl class="edu">
+<div><dt>Data Analysis with Python</dt><dd>IBM</dd></div>
+<div><dt>Python (Basic)</dt><dd>HackerRank</dd></div>
+<div><dt>Courses</dt><dd>Python for Data Science, Artificial Neural Networks with Keras, Introduction to Artificial Intelligence</dd></div>
+</dl></div>
+</div></section>
+</main>
+<footer class="band" id="contact"><div class="in">
+<h2>Get in touch</h2>
+<p><a class="mail" href="mailto:mohithhp.personal@gmail.com">mohithhp.personal@gmail.com</a></p>
+<p class="lns"><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/mohith-hassan-palaksha-67177516b">Mohith on LinkedIn</a><a href="https://github.com/mohithhp001">Mohith on GitHub</a></p>
+<p>Bengaluru, India</p>
+</div></footer>
+</body>
+</html>
