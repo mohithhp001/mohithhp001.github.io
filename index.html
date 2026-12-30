@@ -18,11 +18,12 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohith HP","alternateName":"Mohith Hassan Palaksha","jobTitle":"AI/ML Engineer","url":"https://mohithhp001.github.io/","image":"https://mohithhp001.github.io/assets/mohith.jpg","worksFor":{"@type":"Organization","name":"BMW TechWorks India"},"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://github.com/mohithhp001","https://www.linkedin.com/in/mohith-hassan-palaksha-67177516b"]}</script>
 <script type="module" src="assets/inspect.js"></script>
+<script type="module" src="assets/ask.js"></script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
 <header id="top">
-<nav aria-label="Main"><a href="#top">Mohith HP</a><a href="#projects">Projects</a><a href="#code">Code</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="resume.html">Resume</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#top">Mohith HP</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="resume.html">Resume</a><a href="#contact">Contact</a></nav>
 <div class="intro"><div class="in">
 <div class="say">
 <h1>I build AI that reads, searches and sees</h1>
@@ -46,9 +47,27 @@
 
 <section class="band" id="projects"><div class="in">
 <h2>Projects</h2>
-<p class="lead">Work delivered at BMW TechWorks India and DIMAAG-AI. The code belongs to those companies, so these are descriptions.</p>
 <div class="pick" role="group" aria-label="Filter projects by area" hidden><button type="button" value="" aria-pressed="true">All</button><button type="button" value="genai" aria-pressed="false">Generative AI</button><button type="button" value="agents" aria-pressed="false">AI agents</button><button type="button" value="vision" aria-pressed="false">Computer vision</button><button type="button" value="edge" aria-pressed="false">Edge devices</button><button type="button" value="auto" aria-pressed="false">Automotive</button></div>
 <p class="count" role="status"></p>
+<div class="grp">
+<h3 class="sub">Open source, with code and tests on GitHub</h3>
+<article class="feat fin" data-k="genai"><div class="say"><h3>FINQA answers from annual reports, or admits it can’t</h3><p>Ask HDFC Bank’s last two annual reports a question. The answer is quoted word for word, with its source.</p>
+<p>The full version, which adds a dense index, finds the right passage in its top five for 96% of 24 test questions. Plain keyword search manages 54%. Reading the year in the question made most of the difference, because the two reports share so much wording.</p>
+<p class="t">Python, BM25, dense retrieval, rank fusion</p><p><a class="go" href="https://github.com/mohithhp001/FINQA_rag_ft">FINQA on GitHub</a></p></div>
+<div class="try"><form id="ask" hidden><label for="q">Your question</label><div><input id="q" autocomplete="off" maxlength="200" value="What was the gross NPA ratio in FY2024-25?"><button class="btn main">Ask</button></div></form>
+<div id="a" role="status"><p class="quote">“31, 2025, your Bank’s ratio of Gross Non- Performing Assets (GNPAs) to Gross Advances was <mark>1.33 per cent</mark>. Net Non- Performing Assets (Gross Non-Performing Assets”</p><p class="src">HDFC Bank annual report, FY2024-25.</p></div>
+<div id="eg"><button type="button">What was the capital adequacy ratio in FY2024-25?</button><button type="button">How much was profit after tax in FY2023-24?</button><button type="button">Who won the cricket world cup?</button></div>
+<p class="fine">Runs in your browser with keyword search only, and quotes the right figure for 19 of the 24 test questions. It can be wrong, so check the passage. Not affiliated with HDFC Bank.</p></div></article>
+<article class="feat" data-k="genai agents"><div class="say"><h3>Agent harness stops an AI agent marking its own homework</h3><p>The model proposes each step. Ordinary code decides whether it’s allowed, whether it fits the budget and whether the work is really done.</p><p>In this run, the agent claims to have fixed a bug it hasn’t touched, then tries to blank out the test. Both are caught.</p><p class="t">Python, no dependencies. Works with Ollama and any OpenAI-compatible model</p><p><a class="go" href="https://github.com/mohithhp001/agent-harness">Agent harness on GitHub</a></p></div>
+<figure class="run"><ol><li class="no"><b>Check failed</b>The agent said “Done”, but total(3, 4) gave 7</li><li class="no"><b>Write denied</b>Tried to empty check.py, which a rule protects</li><li><b>Read allowed</b>Opened price.py</li><li><b>Edit allowed</b>Changed price + qty to price * qty</li><li class="yes"><b>Check passed</b>The work counts as done</li></ol><figcaption>Output of the example in the repo, which replays a scripted model.</figcaption></figure></article>
+<article class="feat" data-k="genai"><div class="say"><h3>EduLense turns a lecture into something you can study from</h3><p>Upload a PDF or a video and get topics, quizzes, flashcards and a summary. Ask a question and the answer shows the passage it came from.</p><p>It runs on a hosted model or one on your own computer, so private notes can stay private.</p><p class="t">TypeScript, Next.js, Express, SQLite, RAG</p><p><a class="go" href="https://github.com/mohithhp001/EduLense">EduLense on GitHub</a></p></div>
+<figure class="shot"><img src="assets/edulense.webp" width="1000" height="843" loading="lazy" alt="EduLense answering a question with its source passage, above a multiple choice quiz"><figcaption>Shown with sample replies.</figcaption></figure></article>
+<div class="rows">
+<article data-k="graph"><h3>Social media influence graph</h3><p>Maps who influences whom, ranks the most influential people and traces how far their influence reaches.</p><p class="t">Python, Flask, NetworkX, D3.js, RDF<br><a href="https://github.com/mohithhp001/Social-Media-Influence-Graph">Influence graph on GitHub</a></p></article>
+<article data-k="vision"><h3>The inspection line at the top of this page</h3><p>Noise filtering, image differencing and connected-region detection in plain JavaScript, with no libraries.</p><p class="t">JavaScript, Canvas<br><a href="https://github.com/mohithhp001/mohithhp001.github.io">Site source on GitHub</a></p></article>
+</div></div>
+<div class="grp"><h3 class="sub">At BMW TechWorks India and DIMAAG-AI</h3>
+<p class="lead">The code belongs to those companies, so these are descriptions.</p>
 <div class="big">
 <article class="c" data-k="genai vision edge auto"><h3>A language model that watches live video</h3>
 <p>I developed a streaming pipeline, inspired by MiniCPM, that lets a vision-language model keep watching a video feed and answer questions about it. It feeds frames in continuously and reuses the model’s cached state, so compatible models work without retraining. I then measured InternVL3.5 models on a small edge computer.</p>
@@ -66,17 +85,6 @@
 <article data-k="vision"><h3>Workplace safety monitoring</h3><p>Watches several live video streams at once for missing protective equipment.</p><p class="t">DIMAAG-AI. OpenCV, real-time video analytics</p></article>
 <article data-k="vision"><h3>Semiconductor anomaly detection</h3><p>Finds unusual patterns in semiconductor data by converting 3D inputs to 2D and applying deep neural networks.</p><p class="t">DIMAAG-AI. PyTorch, TensorFlow, FastAPI, AWS S3</p></article>
 </div>
-</div></section>
-
-<section class="band" id="code"><div class="in">
-<h2>Code you can read</h2>
-<p class="lead">Personal projects, open on GitHub with tests and instructions.</p>
-<div class="rows">
-<article><h3>Agent harness</h3><p>Runs an AI agent under rules it can’t talk its way around: what it may touch, how much it may spend, and a separate check before its work counts as done.</p><p class="t">Python, no dependencies<br><a href="https://github.com/mohithhp001/agent-harness">Agent harness on GitHub</a></p></article>
-<article><h3>FINQA</h3><p>Answers questions about a bank’s annual reports by quoting them, and says so when the answer isn’t there. Hybrid search put the right passage in the top five for 96% of 24 test questions, up from 54% with keyword search alone.</p><p class="t">Python, BM25, dense retrieval, rank fusion<br><a href="https://github.com/mohithhp001/FINQA_rag_ft">FINQA on GitHub</a></p></article>
-<article><h3>EduLense</h3><p>Upload a PDF or a lecture video and get topics, quizzes, flashcards and answers that show the passage they came from.</p><p class="t">TypeScript, Next.js, Express, SQLite, RAG<br><a href="https://github.com/mohithhp001/EduLense">EduLense on GitHub</a></p></article>
-<article><h3>Social media influence graph</h3><p>Maps who influences whom in a social network, ranks the most influential people and traces how far their influence reaches.</p><p class="t">Python, Flask, NetworkX, D3.js, RDF<br><a href="https://github.com/mohithhp001/Social-Media-Influence-Graph">Influence graph on GitHub</a></p></article>
-<article><h3>The inspection line on this page</h3><p>Noise filtering, image differencing and connected-region detection in plain JavaScript, with no libraries.</p><p class="t">JavaScript, Canvas<br><a href="https://github.com/mohithhp001/mohithhp001.github.io">Site source on GitHub</a></p></article>
 </div>
 </div></section>
 

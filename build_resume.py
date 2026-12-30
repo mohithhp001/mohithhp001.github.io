@@ -70,7 +70,7 @@ JOBS = [
 ]
 PROJECTS = [
     ("Agent harness", "agent-harness", "Permissions, budgets, resumable runs and independent checks for LLM agents. Python, no dependencies."),
-    ("FINQA", "FINQA_rag_ft", "Cited answers from bank annual reports. Hybrid search put the right passage in the top five for 96% of 24 test questions."),
+    ("FINQA", "FINQA_rag_ft", "Cited answers from bank annual reports. Finds the right passage in the top five for 96% of 24 test questions, against 54% for plain keyword search."),
     ("EduLense", "EduLense", "Turns PDFs and lecture videos into quizzes, flashcards and cited answers. TypeScript, Next.js."),
 ]
 SKILLS = [
@@ -125,6 +125,21 @@ def build(phone: str = "") -> str:
 <h2>Experience</h2>{JOBS[0]}{JOBS[1]}</div></section>
 <section class="page"><div class="body" style="padding-top:12mm">{JOBS[2]}<div class="proj"><h2>Open source</h2><div class="g">{projects}</div></div>
 <div class="cols"><div><h2>Skills</h2>{dl(SKILLS)}</div><div><h2>Education</h2>{dl(EDUCATION)}<h2 style="margin-top:5mm">Certifications and courses</h2><p>{CERTS}</p><h2 style="margin-top:7mm">Languages</h2><p>Kannada (native), Hindi (fluent), English (proficient)</p></div></div></div></section></main></body></html>"""
+
+
+def build_plain(phone: str = "") -> str:
+    """One column, no graphics: for job sites that read resumes by machine."""
+    rows = lambda items: "".join(f"<p><b>{a}:</b> {b}</p>" for a, b in items)  # noqa: E731
+    projects = "".join(f"<p><b>{n}</b> (github.com/mohithhp001/{r}): {d}</p>" for n, r, d in PROJECTS)
+    education = "".join(f"<p><b>{a}</b>, {b.replace('<br>', '. ')}</p>" for a, b in EDUCATION)
+    contact = " | ".join(filter(None, ["Bengaluru, India", phone, "mohithhp.personal@gmail.com"]))
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Mohith HP resume</title><style>
+@page{{size:A4;margin:16mm 17mm}}*{{margin:0;padding:0}}body{{font:10.5pt/1.4 Arial,sans-serif;color:#111}}h1{{font-size:22pt}}h2{{font-size:13pt;margin:5mm 0 2mm;border-bottom:.3mm solid #111}}
+h3{{font-size:11pt}}.hd{{display:flex;justify-content:space-between}}article{{margin-bottom:3.5mm}}h2,.hd,.org{{break-after:avoid}}li{{margin:.8mm 0 0 5mm;break-inside:avoid}}p{{margin-top:.8mm;break-inside:avoid}}</style></head><body>
+<h1>Mohith HP</h1><p><b>Senior AI/ML Engineer</b></p><p>{contact}</p><p>linkedin.com/in/mohith-hassan-palaksha-67177516b | github.com/mohithhp001 | mohithhp001.github.io</p>
+<h2>Summary</h2><p>AI/ML engineer with more than four years of experience in generative AI, agentic systems and computer vision across manufacturing and automotive software. Led an eight-member team and worked inside feature teams from the first problem through to deployment.</p>
+<h2>Experience</h2>{"".join(JOBS)}<h2>Projects</h2>{projects}<h2>Skills</h2>{rows(SKILLS)}<h2>Education</h2>{education}
+<h2>Certifications and courses</h2><p>{CERTS}</p><h2>Languages</h2><p>Kannada (native), Hindi (fluent), English (proficient)</p></body></html>"""
 
 
 if __name__ == "__main__":

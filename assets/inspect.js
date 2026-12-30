@@ -186,10 +186,12 @@ function start() {
 function filters() {
   const box = document.querySelector(".pick"), items = [...document.querySelectorAll("[data-k]")], count = document.querySelector(".count");
   box.hidden = false;
+  count.textContent = `Showing all ${items.length} projects`;
   box.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     box.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
     let n = 0; items.forEach(i => { const ok = !b.value || i.dataset.k.split(" ").includes(b.value); i.hidden = !ok; n += ok; });
+    document.querySelectorAll(".grp").forEach(g => { g.hidden = !g.querySelector("[data-k]:not([hidden])"); });
     count.textContent = b.value ? `Showing ${n} of ${items.length} projects` : `Showing all ${items.length} projects`;
   });
 }
